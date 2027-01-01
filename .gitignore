@@ -5,6 +5,11 @@
 /tmp
 /out-tsc
 /bazel-out
+.vscode/
+.gitignore
+/src/environments/*.ts
+!/src/environments/environment.prod.ts.example
+.env
 
 # Node
 /node_modules

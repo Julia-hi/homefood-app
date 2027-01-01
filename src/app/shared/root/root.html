@@ -1,0 +1,16 @@
+<div class="vh-100 bg-light d-flex flex-column overflow-hidden" >
+   @if(showNavbar){
+      <app-navbar></app-navbar>
+      <div class="flex-fill px-3 w-75 d-flex flex-column overflow-hidden" >
+        <div class="ms-2 mt-2 fw-bold text-primary950 fs-5" *transloco="let t">
+          @if(pageTitle) {
+            {{ t(pageTitle) }}
+          }
+        </div>
+        <div class="flex-grow-1">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+      
+    }
+</div>
