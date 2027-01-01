@@ -1,34 +1,111 @@
 <p>Calorie Calculator</p>
 <span>Calculadora de calorías y macronutrientes</span>
-<!-- <form>
-    <div class="form-group">
-        <p>Datos personales</p>
-        <label for="exampleInputEmail1">Sexo biológico para la fórmula</label>
-        <div class="input-group mb-3">
-            <div class="input-group-prepend">
-                <div class="input-group-text">
-                    <input type="checkbox" aria-label="Checkbox for following text input">
-                </div>
+<form>
+    <div class="form-group border border-end py-2">
+        <h5>Datos personales</h5>
+        <label for="exampleInputEmail1">Biological sex for the formula</label>
+        <div class="row">
+            <div class="form-check col-6">
+                <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1" value="female"
+                    checked>
+                <label class="form-check-label" for="exampleRadios1">
+                    FEMALE
+                </label>
             </div>
-            <input type="text" class="form-control" aria-label="Text input with checkbox">
+            <div class="form-check col-6">
+                <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios2" value="male">
+                <label class="form-check-label" for="exampleRadios2">
+                    MALE
+                </label>
+            </div>
         </div>
+        <div class="row">
+            <div class="form-group col-4">
+                <label for="age">Age (years)</label>
+                <input type="number" class="form-control" id="age">
+            </div>
+            <div class="form-group col-4">
+                <label for="height">Height (cm)</label>
+                <input type="number" class="form-control" id="height">
+            </div>
+            <div class="form-group col-4">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" class="form-control" id="weight">
+            </div>
+        </div>
+    </div>
+    <div class="py-2">
+        <h5>Activity level</h5>
+        <div class="col-sm-10">
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="activityFactor" id="activityFactor1" value="1"
+                    checked>
+                <label class="form-check-label" for="activityFactor1">
+                    Sedentario (poco ejercicio)
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="activityFactor" id="activityFactor2" value="2">
+                <label class="form-check-label" for="gridRadios2">
+                    Actividad ligera (1–3 días/semana)
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="activityFactor" id="activityFactor3" value="3">
+                <label class="form-check-label" for="activityFactor3">
+                    Actividad moderada (3–5 días/semana)
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="activityFactor" id="activityFactor4" value="4">
+                <label class="form-check-label" for="activityFactor4">
+                    Actividad alta (6–7 días/semana)
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="activityFactor" id="activityFactor5" value="5">
+                <label class="form-check-label" for="activityFactor5">
+                    Actividad muy alta
+                </label>
+            </div>
+            <!-- <div class="form-check disabled">
+          <input class="form-check-input" type="radio" name="gridRadios" id="gridRadios3" value="option3" disabled>
+          <label class="form-check-label" for="gridRadios3">
+            Third disabled radio
+          </label>
+        </div> -->
+        </div>
+        <div class="py-2">
+            <h5>Goal</h5>
+            <div class="col-sm-10">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="activityFactor" id="activityFactor1" value="loss"
+                        checked>
+                    <label class="form-check-label" for="activityFactor1">
+                        Weight loss
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="activityFactor" id="activityFactor2" value="mantain">
+                    <label class="form-check-label" for="gridRadios2">
+                        Maintenance
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="activityFactor" id="activityFactor3" value="gain">
+                    <label class="form-check-label" for="activityFactor3">
+                       Muscle gain
+                    </label>
+                </div>
+                <!-- <div class="form-check disabled">
+          <input class="form-check-input" type="radio" name="gridRadios" id="gridRadios3" value="option3" disabled>
+          <label class="form-check-label" for="gridRadios3">
+            Third disabled radio
+          </label>
+        </div> -->
+            </div>
+        </div>
+    </div>
 
-        <div class="input-group">
-            <div class="input-group-prepend">
-                <div class="input-group-text">
-                    <input type="radio" aria-label="Radio button for following text input">
-                </div>
-            </div>
-            <input type="text" class="form-control" aria-label="Text input with radio button">
-        </div>
-    </div>
-    <div class="form-group">
-        <label for="exampleInputPassword1">Password</label>
-        <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
-    </div>
-    <div class="form-check">
-        <input type="checkbox" class="form-check-input" id="exampleCheck1">
-        <label class="form-check-label" for="exampleCheck1">Check me out</label>
-    </div>
     <button type="submit" class="btn btn-primary">Submit</button>
-</form> -->
+</form>

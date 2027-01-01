@@ -1,29 +1,45 @@
-import { NgClass } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import {
+  Component,
+  inject,
+  signal,
+  PLATFORM_ID
+} from '@angular/core';
+
+import { isPlatformBrowser, NgClass} from '@angular/common';
 import { TranslocoService } from '@jsverse/transloco';
+
 
 @Component({
   selector: 'app-navbar',
-  imports: [NgClass],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
+  imports: [NgClass]
 })
 export class Navbar {
-  savedLanguage = localStorage.getItem('selectedLanguage');
-  isShrunk = false;
+
+  private platformId = inject(PLATFORM_ID);
   private transloco = inject(TranslocoService);
+
+  isShrunk = false;
+
   currentLanguage = signal(this.transloco.getActiveLang());
 
   constructor() {
-    // const authData = this.authStore.authData();
-    if (this.savedLanguage) {
-      this.transloco.setActiveLang(this.savedLanguage);
-      this.currentLanguage.set(this.savedLanguage);
+    if (isPlatformBrowser(this.platformId)) {
+      const savedLanguage = localStorage.getItem('lang');
+
+      if (savedLanguage) {
+        this.transloco.setActiveLang(savedLanguage);
+        this.currentLanguage.set(savedLanguage);
+      }
     }
   }
 
-  async setLang(lang: string) {
-    localStorage.setItem('lang', lang);
+  setLang(lang: string): void {
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem('lang', lang);
+    }
+
     this.transloco.setActiveLang(lang);
     this.currentLanguage.set(lang);
   }

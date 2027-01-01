@@ -1,6 +1,6 @@
 <ng-container class="w-100">
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <a class="navbar-brand" href="#">Navbar</a>
+        <a class="navbar-brand h3" href="#">PROTERS</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
             aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -9,49 +9,50 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item active">
-                    <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
+                    <a class="nav-link" href="#">Home <span class="sr-only"></span></a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/calculator">Калькулятор калорий</a>
+                    <a class="nav-link" href="#">Prices<span class="sr-only"></span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Menu<span class="sr-only"></span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/calculator">Calorie calculator</a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        Language
-                    </a>
-                    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        <a class="dropdown-item" href="#">Русский</a>
-                        <a class="dropdown-item" href="#">Srpski (latinica)</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="#">Español</a>
-                    </div>
                     <!-- Lang Dropdown -->
-            <div class="dropdown nav-item w-100">
-              <button
-                class="nav-link dropdown-toggle fw-semibold d-flex align-items-center text-uppercase w-100"
-                type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <img src="assets/images/icons/lang-icon.png" alt="language-icon" class="me-2" style="max-width: 16px;">
-                <span [ngClass]="isShrunk ? 'd-none' : ''">{{ currentLanguage() }}</span>
-              </button>
-              <ul class="dropdown-menu dropdown-menu-lg w-100 mt-0 border-top-0 rounded shadow-sm bg-white border-0"
-                [ngClass]="!isShrunk ? 'text-start' : 'text-center'">
-                <li class="cursor-pointer">
-                  <a class="dropdown-item fw-semibold d-flex align-items-center text-end" (click)="setLang('ca')">
-                    Catalán
-                  </a>
-                </li>
-                <li class="cursor-pointer">
-                  <a class="dropdown-item fw-semibold d-flex align-items-center text-end" (click)="setLang('es')">
-                    Español (España)
-                  </a>
-                </li>
-                <li class="cursor-pointer">
-                  <a class="dropdown-item fw-semibold d-flex align-items-center text-end" (click)="setLang('en')">
-                    Inglés
-                  </a>
-                </li>
-              </ul>
-            </div>
+                    <div class="dropdown nav-item w-100">
+                        <button
+                            class="nav-link dropdown-toggle fw-semibold d-flex align-items-center text-uppercase w-100"
+                            type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="assets/images/icons/lang-icon.png" alt="language-icon" class="me-2"
+                                style="max-width: 16px;">
+                            <span [ngClass]="isShrunk ? 'd-none' : ''">{{ currentLanguage() }}</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-lg w-100 mt-0 border-top-0 rounded shadow-sm bg-white border-0"
+                            [ngClass]="!isShrunk ? 'text-start' : 'text-center'">
+                            <li class="cursor-pointer">
+                                <a class="dropdown-item fw-semibold d-flex align-items-center text-end"
+                                    (click)="setLang('ru')">
+                                    >Русский
+                                </a>
+                            </li>
+                            <li class="cursor-pointer">
+                                <a class="dropdown-item fw-semibold d-flex align-items-center text-end"
+                                    (click)="setLang('srb')">
+                                    Srpski (latinica)
+                                </a>
+                            </li>
+                            <li class="cursor-pointer">
+                                <a class="dropdown-item fw-semibold d-flex align-items-center text-end"
+                                    (click)="setLang('es')">
+                                    Español (España)
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link disabled" href="#">Disabled</a>
