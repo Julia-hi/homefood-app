@@ -17,14 +17,11 @@ export const routes: Routes = [
             {
                 path: 'homepage',
                 component: Homepage,
-               
+      
             },
             {
                 path: 'calculator',
                 component: Calculator,
-                data: {
-                    responsiveNavbar: true,
-                }
             },
         ]
 

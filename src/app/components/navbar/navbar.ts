@@ -5,15 +5,20 @@ import {
   PLATFORM_ID
 } from '@angular/core';
 
-import { isPlatformBrowser, NgClass} from '@angular/common';
-import { TranslocoService } from '@jsverse/transloco';
+import { isPlatformBrowser, NgClass } from '@angular/common';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
-  imports: [NgClass]
+  imports: [
+    NgClass,
+    RouterLinkActive,
+    TranslocoDirective,
+  ]
 })
 export class Navbar {
 
@@ -23,8 +28,18 @@ export class Navbar {
   isShrunk = false;
 
   currentLanguage = signal(this.transloco.getActiveLang());
+  
+  async setLanguage(lang: string) {
+  await this.transloco.load(lang).toPromise();
 
-  constructor() {
+  this.transloco.setActiveLang(lang);
+
+  localStorage.setItem('lang', lang);
+
+  this.currentLanguage.set(lang);
+}
+
+/*   constructor() {
     if (isPlatformBrowser(this.platformId)) {
       const savedLanguage = localStorage.getItem('lang');
 
@@ -33,7 +48,7 @@ export class Navbar {
         this.currentLanguage.set(savedLanguage);
       }
     }
-  }
+  } */
 
   setLang(lang: string): void {
     if (isPlatformBrowser(this.platformId)) {
